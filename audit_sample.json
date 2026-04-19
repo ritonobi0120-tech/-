@@ -1,0 +1,158 @@
+{
+  "hardViolations": {
+    "hardNg": 0,
+    "mustTogetherBreak": 0,
+    "lockedMoved": 0
+  },
+  "softViolations": {
+    "count": 0,
+    "pairs": []
+  },
+  "classSummaries": {
+    "class1": {
+      "classId": "class1",
+      "className": "1組",
+      "size": 34,
+      "male": 17,
+      "female": 17,
+      "care": 1,
+      "academic": {
+        "◎": 4,
+        "○": 27,
+        "△": 3
+      },
+      "previousClass": {
+        "1": 7,
+        "2": 7,
+        "3": 7,
+        "4": 7,
+        "5": 6
+      }
+    },
+    "class2": {
+      "classId": "class2",
+      "className": "2組",
+      "size": 33,
+      "male": 16,
+      "female": 17,
+      "care": 2,
+      "academic": {
+        "◎": 4,
+        "○": 26,
+        "△": 3
+      },
+      "previousClass": {
+        "1": 7,
+        "2": 7,
+        "3": 7,
+        "4": 6,
+        "5": 6
+      }
+    },
+    "class3": {
+      "classId": "class3",
+      "className": "3組",
+      "size": 33,
+      "male": 17,
+      "female": 16,
+      "care": 2,
+      "academic": {
+        "◎": 3,
+        "○": 26,
+        "△": 4
+      },
+      "previousClass": {
+        "1": 7,
+        "2": 6,
+        "3": 6,
+        "4": 7,
+        "5": 7
+      }
+    },
+    "class4": {
+      "classId": "class4",
+      "className": "4組",
+      "size": 33,
+      "male": 16,
+      "female": 17,
+      "care": 1,
+      "academic": {
+        "◎": 3,
+        "○": 27,
+        "△": 3
+      },
+      "previousClass": {
+        "1": 6,
+        "2": 7,
+        "3": 7,
+        "4": 6,
+        "5": 7
+      }
+    },
+    "class5": {
+      "classId": "class5",
+      "className": "5組",
+      "size": 33,
+      "male": 17,
+      "female": 16,
+      "care": 1,
+      "academic": {
+        "◎": 3,
+        "○": 27,
+        "△": 3
+      },
+      "previousClass": {
+        "1": 6,
+        "2": 7,
+        "3": 6,
+        "4": 7,
+        "5": 7
+      }
+    },
+    "class6": {
+      "classId": "class6",
+      "className": "6組",
+      "size": 34,
+      "male": 17,
+      "female": 17,
+      "care": 1,
+      "academic": {
+        "◎": 3,
+        "○": 27,
+        "△": 4
+      },
+      "previousClass": {
+        "1": 7,
+        "2": 6,
+        "3": 7,
+        "4": 7,
+        "5": 7
+      }
+    }
+  },
+  "deviationSummary": {
+    "gender": 1,
+    "care": 1,
+    "previousClass": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    }
+  },
+  "scoreBreakdown": {
+    "total": 1.972718893307131,
+    "gender": 0.010101010101010091,
+    "academicAvg": 0.006634977223212502,
+    "academicDist": 0.09444444444444446,
+    "leader": 0.12820512820512817,
+    "life": 0,
+    "care": 0.3333333333333333,
+    "previousClass": 0.06666666666666668,
+    "softNg": 0,
+    "sizeBalance": 0.013333333333333357,
+    "hardNgViolations": 0,
+    "mustTogetherViolations": 0
+  }
+}

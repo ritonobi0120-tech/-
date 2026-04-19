@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+}
+
+body {
+  margin: 0;
+  background-color: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ============================================================
+   印刷用CSS（visibility方式で白紙問題を根本解決）
+   ============================================================ */
+@media print {
+
+  /* 基本設定 */
+  @page {
+    margin: 8mm;
+  }
+
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 操作UI・ヘッダーを非表示 */
+  .no-print,
+  .print-hide {
+    display: none !important;
+  }
+
+  /* 影を除去 */
+  * {
+    box-shadow: none !important;
+  }
+
+  /* ルートコンテナのリセット */
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* ==========================================================
+     オーバーレイ印刷モード (display:none方式で2ページ目を完全排除)
+     body.print-overlay-active が付与されている時のみ適用
+     ========================================================== */
+
+  /* P0-1根本解決: #root > div 直下にある #print-overlay, #print-rel-overlay 以外の全要素(header, main, その他のモーダル等)をディスプレイから消去する */
+  body.print-overlay-active #root>div> :not(#print-overlay):not(#print-rel-overlay) {
+    display: none !important;
+  }
+
+  /* html/body自体も高さ・スクロール制限を解除して印刷エンジンの計算に委ねる */
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* 親コンテナとなる #root やその直下の div も高さをリセットして自然長にする */
+  body.print-overlay-active #root,
+  body.print-overlay-active #root>div {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 印刷オーバーレイ(モーダル全体)をstatic化し、1ページ目の先頭から通常フローで要素を並べる */
+  body.print-overlay-active #print-overlay,
+  body.print-overlay-active #print-rel-overlay {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: transparent !important;
+    z-index: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* .print-area-container (スクロール領域) も高さをリセット */
+  body.print-overlay-active .print-area-container {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  /* 印刷対象そのもの (.print-area) */
+  body.print-overlay-active .print-area {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  /* モーダル上部のヘッダーバーや閉じるボタンなど不要要素は消す */
+  body.print-overlay-active .no-print {
+    display: none !important;
+  }
+
+  /* ======== P1修正: テーブルヘッダーのページリピート ======== */
+  body.print-overlay-active thead {
+    display: table-header-group !important;
+  }
+
+  body.print-overlay-active tbody tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* ==========================================================
+     通常モード（オーバーレイなし＝ボード直接印刷）
+     ========================================================== */
+  header {
+    display: none !important;
+  }
+
+  .print-board-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .print-class-column {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    flex-shrink: 0 !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 6px !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .print-student-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+/* 印刷プレビューモーダル内のレイアウト */
+.print-preview-content {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 印刷プレビュー用グリッド */
+.print-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.print-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.print-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.print-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 6px;
+}
